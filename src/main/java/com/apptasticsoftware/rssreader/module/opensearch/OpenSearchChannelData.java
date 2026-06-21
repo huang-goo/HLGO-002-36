@@ -36,4 +36,8 @@ public interface OpenSearchChannelData {
     default void addOpenSearchQuery(OpenSearchQuery openSearchQuery) {
         ((OpenSearchChannelDataProvider) this).openSearchChannelData().addOpenSearchQuery(openSearchQuery);
     }
+
+    default Optional<OpenSearchQuery> getOpenSearchQueryByRole(String role) {
+        return ((OpenSearchChannelDataProvider) this).openSearchChannelData().getOpenSearchQueryByRole(role);
+    }
 }

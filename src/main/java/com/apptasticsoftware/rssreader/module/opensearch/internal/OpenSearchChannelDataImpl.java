@@ -62,6 +62,16 @@ public class OpenSearchChannelDataImpl implements OpenSearchChannelData, OpenSea
     }
 
     @Override
+    public Optional<OpenSearchQuery> getOpenSearchQueryByRole(String role) {
+        if (openSearchQueries == null || role == null) {
+            return Optional.empty();
+        }
+        return openSearchQueries.stream()
+                .filter(query -> role.equals(query.getRole().orElse(null)))
+                .findFirst();
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         OpenSearchChannelDataImpl that = (OpenSearchChannelDataImpl) o;

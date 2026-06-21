@@ -15,8 +15,8 @@ public class OpenSearchQuery {
     private String inputEncoding;
     private String outputEncoding;
 
-    public String getRole() {
-        return role;
+    public Optional<String> getRole() {
+        return Optional.ofNullable(role);
     }
 
     public void setRole(String role) {
